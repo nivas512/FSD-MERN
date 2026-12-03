@@ -7,8 +7,7 @@ import { jwtDecode } from "jwt-decode";
 function Login(){
       //const[email, setEmail] = useState("");
   //const[password, setPassword] = useState("");
-      const location=useLocation();
-  const navigate=useNavigate();
+     const navigate=useNavigate();
   const [logindata,setLogindata]=useState({
     email:"",
     password:""
@@ -23,7 +22,7 @@ function Login(){
   const handleSubmit=async(Event)=>{
     Event.preventDefault();
    try{
-    const response= await API.post("/api/users/login",logindata)
+    const response= await API.post("/api/auth/login",logindata)
     if (response.data.success===true){
       localStorage.setItem("token",response.data.token)
  const decode=jwtDecode(response.data.token)
@@ -32,11 +31,11 @@ function Login(){
  if(decode.role=="admin"){
                
   alert("Login Success");
-                navigate("/adminlayout/admindashboard",{state:response.data.user})
+                navigate("/adminlayout/admindashboard",{state:response.data.data})
                 }else{
                 alert("login success")
                 navigate("/dashboard", {
-                    state: response.data.user
+                    state: response.data.data
                 });
             }
 

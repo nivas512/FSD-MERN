@@ -33,7 +33,7 @@ const authmiddleware = async (req, res, next) => {
 
     req.user = {
         id: user._id,
-        role: "admin"
+        role: user.role
     }
 
     next();

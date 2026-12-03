@@ -68,7 +68,7 @@ const registerUser = async (req, res) => {
 
 //findOne() use panni existing user check pannirukkaru. save() use panni database-la store pannirukkaru.
 
-const loginuser = async (req, res) => {
+const loginUser = async (req, res, next) => {
     try {
         const { email, password } = req.body;
         const user = await User.findOne({ email });
@@ -124,4 +124,4 @@ const loginuser = async (req, res) => {
 }
 }
 
-module.exports = { registerUser, loginuser};
+module.exports = { registerUser, loginUser };
