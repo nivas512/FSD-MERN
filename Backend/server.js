@@ -1,3 +1,4 @@
+
 const dotenv = require("dotenv");
 dotenv.config();
 
@@ -6,21 +7,39 @@ const cors = require("cors");
 
 const connectDB = require("./config/db");
 
-connectDB();
-
 const userRoutes = require("./routes/userRoutes");
-const authRoutes=require("./routes/authRoutes")
+const authRoutes = require("./routes/authRoutes");
+
+const limiter = require("./middleware/ratelimitmiddleware");
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 
 const app = express();
 
-app.use(cors());
+connectDB();
+
+const allowedorigins = ["http://localhost:5173"];
+
+const corsOptions = {
+    origin: function (origin, callback) {
+        if (!origin ) {
+            return callback(null, true);
+        }
+        if( allowedorigins.includes(origin)){
+            callback(null,true);
+        }
+        else {
+            return callback(new Error("Not allowed by CORS"));
+        }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
-
-app.use("/api/users", userRoutes);
-app.use("/api/auth",authRoutes);
-
-
+app.use(limiter);
+app.use("/api/users",limiter,userRoutes);
+app.use("/api/auth",limiter,authRoutes);
 
 app.use(errormiddleware);
 
