@@ -17,7 +17,7 @@ const app = express();
 
 connectDB();
 
-const allowedorigins = ["http://localhost:5173","fsd-mern-indol.vercel.app"];
+const allowedorigins = ["http://localhost:5173","https://fsd-mern-indol.vercel.app"];
 
 const corsOptions = {
     origin: function (origin, callback) {
