@@ -1,3 +1,4 @@
+
 import { useEffect } from "react";
 import { useState } from "react";
 import API from "../../components/formschema/api";
@@ -33,32 +34,61 @@ function Userdetails() {
     }, []);
 
     return (
-        <div>
-            <h1>Admin Dashboard</h1>
+        <div className="min-h-screen bg-gray-100 p-6">
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>S.no</th>
-                        <th>User ID</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Age</th>
-                    </tr>
-                </thead>
+            <h1 className="text-3xl font-bold text-gray-800 mb-6">
+                Admin Dashboard
+            </h1>
 
-                <tbody>
-                    {userdata.map((user, index) => (
-                        <tr key={user._id}>
-                            <td>{index + 1}</td>
-                            <td>{user._id}</td>
-                            <td>{user.name}</td>
-                            <td>{user.email}</td>
-                            <td>{user.age}</td>
+            <div className="bg-white p-6 rounded-xl shadow-lg overflow-x-auto">
+
+                <h2 className="text-2xl font-bold text-gray-700 mb-5">
+                    User Details
+                </h2>
+
+                <table className="w-full border-collapse">
+
+                    <thead className="bg-blue-900 text-white">
+                        <tr>
+                            <th className="border border-gray-300 p-4 font-bold text-center">S.no</th>
+                            <th className="border border-gray-300 p-4 font-bold text-center">User ID</th>
+                            <th className="border border-gray-300 p-4 font-bold text-center">Name</th>
+                            <th className="border border-gray-300 p-4 font-bold text-center">Email</th>
+                            <th className="border border-gray-300 p-4 font-bold text-center">Age</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+
+                    <tbody>
+                        {userdata.map((user, index) => (
+                            <tr key={user._id} className="hover:bg-blue-50">
+
+                                <td className="border border-gray-300 p-4 text-center">
+                                    {index + 1}
+                                </td>
+
+                                <td className="border border-gray-300 p-4 text-center">
+                                    {user._id}
+                                </td>
+
+                                <td className="border border-gray-300 p-4 text-center font-medium">
+                                    {user.name}
+                                </td>
+
+                                <td className="border border-gray-300 p-4 text-center">
+                                    {user.email}
+                                </td>
+
+                                <td className="border border-gray-300 p-4 text-center">
+                                    {user.age}
+                                </td>
+
+                            </tr>
+                        ))}
+                    </tbody>
+
+                </table>
+
+            </div>
         </div>
     );
 }
