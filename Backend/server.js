@@ -12,6 +12,7 @@ const authRoutes = require("./routes/authRoutes");
 
 const limiter = require("./middleware/ratelimitmiddleware");
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
+const taskRoutes = require("./routes/taskRoutes");
 
 const app = express();
 
@@ -40,6 +41,8 @@ app.use(express.json());
 app.use(limiter);
 app.use("/api/users",limiter,userRoutes);
 app.use("/api/auth",limiter,authRoutes);
+
+app.use("/api/tasks", taskRoutes);
 
 app.use(errormiddleware);
 

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import API from "../components/formschema/api";
@@ -42,7 +43,7 @@ function Login(){
     }
 
    }catch(error){
-    console.log(error.response.data)
+    console.log(error.response?.data || error.message)
    }
 
 

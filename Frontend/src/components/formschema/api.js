@@ -1,5 +1,5 @@
 import axois from "axios";
 const API=axois.create({
-    baseURL:"https://fsd-mern-dccs.vercel.app"
+    baseURL:"http://localhost:5001"
 })
 export default API;
