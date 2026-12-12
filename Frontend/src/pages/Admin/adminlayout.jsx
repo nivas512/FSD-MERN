@@ -25,6 +25,9 @@ function Admin() {
                 <Link to={"/adminlayout/settings"} className="font-bold text-lg hover:text-yellow-300">
                     Settings
                 </Link>
+                <Link to={"/adminlayout/projects"} className="font-bold text-lg hover:text-yellow-300">
+                    Projects
+                </Link>
 
             </nav>
 

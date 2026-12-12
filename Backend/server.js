@@ -14,6 +14,7 @@ const limiter = require("./middleware/ratelimitmiddleware");
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const taskRoutes = require("./routes/taskRoutes");
 const teamRoutes = require("./routes/teamRoutes");
+const projectsRoutes = require("./routes/projectsRoutes");
 
 const app = express();
 
@@ -45,6 +46,7 @@ app.use("/api/auth",limiter,authRoutes);
 
 app.use("/api/tasks", taskRoutes);
 app.use("/api/team", teamRoutes);
+app.use("/api/projects", projectsRoutes);
 
 app.use(errormiddleware);
 

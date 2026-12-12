@@ -31,6 +31,7 @@ function App(){
     <Route path="admindashboard" element={<Admindashboard/>}/>
     <Route path="userDetails" element={<Userdetails/>}/>
     <Route path="admintasks" element={<Tasks/>}/>
+    <Route path="projects" element={<Projects/>}/>
     <Route path="team" element={<Team/>}/>
     <Route path="settings" element={<AdminSettings/>}/>
      </Route>
